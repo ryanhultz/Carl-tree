@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carl's Tree Service — Expert Arborists</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bark: #2C1A0E;
+    --moss: #3D5A2A;
+    --sage: #8DB87A;
+    --cream: #F5EFE0;
+    --amber: #D4882B;
+    --white: #FAFAF7;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--bark); color: var(--cream); overflow-x: hidden; }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(44,26,14,0.95); backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--moss);
+    transition: box-shadow 0.3s;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--amber); text-decoration: none; }
+  .logo span { color: var(--sage); }
+  nav a { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream); text-decoration: none; margin-left: 2rem; transition: color 0.2s; }
+  nav a:hover { color: var(--amber); }
+  .cta-btn { background: var(--amber); color: var(--bark) !important; padding: 0.55rem 1.4rem; border-radius: 2px; font-family: 'Barlow Condensed', sans-serif !important; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; white-space: nowrap; display: inline-block; }
+  .cta-btn:hover { background: #e89a35; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    position: relative; height: 100vh; min-height: 640px;
+    display: flex; align-items: flex-end; padding: 0 3rem 6rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(160deg, rgba(44,26,14,0.70) 0%, rgba(44,26,14,0.30) 45%, rgba(44,26,14,0.88) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&auto=format&fit=crop&q=80');
+    background-size: cover; background-position: center;
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+  @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1.0); } }
+  .hero::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 150px;
+    background: var(--bark);
+    clip-path: polygon(0 100%,0 78%,3% 58%,6% 73%,9% 43%,12% 68%,15% 28%,18% 58%,21% 18%,24% 48%,27% 8%,30% 43%,33% 3%,36% 38%,39% 13%,42% 48%,45% 23%,48% 53%,51% 18%,54% 58%,57% 28%,60% 63%,63% 23%,66% 53%,69% 13%,72% 48%,75% 33%,78% 58%,81% 18%,84% 53%,87% 8%,90% 43%,93% 18%,96% 48%,100% 28%,100% 100%);
+    z-index: 2;
+  }
+  .hero-content { position: relative; z-index: 3; max-width: 760px; }
+  .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 40px; height: 2px; background: var(--amber); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 900; line-height: 0.95; color: var(--white); margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--sage); }
+  .hero-desc { font-size: 1.15rem; font-weight: 300; color: rgba(245,239,224,0.85); max-width: 500px; line-height: 1.6; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .hero-phone { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--amber); letter-spacing: 0.05em; text-decoration: none; }
+  .hero-phone:hover { text-decoration: underline; }
+
+  /* RIBBON */
+  .ribbon { background: var(--moss); padding: 1rem 3rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream); }
+  .ribbon span { display: flex; align-items: center; gap: 0.5rem; }
+  .ribbon span::before { content: '✦'; color: var(--amber); font-size: 0.7rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+  .section-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--amber); }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 1.5rem; }
+
+  /* SERVICES */
+  #services { background: linear-gradient(180deg, var(--bark) 0%, #1a0f07 100%); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; background: rgba(93,138,58,0.2); border: 1px solid rgba(93,138,58,0.2); max-width: 1200px; margin: 3rem auto 0; }
+  .service-card { background: #1e1108; padding: 2.5rem 2rem; transition: background 0.3s; position: relative; overflow: hidden; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--amber); transition: width 0.4s ease; }
+  .service-card:hover { background: #261409; }
+  .service-card:hover::after { width: 100%; }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--sage); margin-bottom: 0.75rem; }
+  .service-card p { font-size: 0.92rem; line-height: 1.65; color: rgba(245,239,224,0.7); }
+
+  /* CLIMBING FEATURE */
+  #climbing { background: var(--moss); position: relative; overflow: hidden; }
+  .climbing-inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; max-width: 1100px; margin: 0 auto; align-items: center; }
+  .climbing-img { border-radius: 2px; overflow: hidden; aspect-ratio: 4/5; position: relative; }
+  .climbing-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .climbing-img::before { content: ''; position: absolute; inset: 0; border: 3px solid var(--amber); transform: translate(12px, 12px); z-index: -1; border-radius: 2px; }
+  .climbing-text h2 { color: var(--white); }
+  .climbing-text p { color: rgba(245,239,224,0.82); line-height: 1.7; font-size: 1rem; margin-bottom: 1.25rem; }
+  .feature-list { list-style: none; margin: 1.5rem 0 2rem; }
+  .feature-list li { padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.75rem; color: var(--cream); }
+  .feature-list li::before { content: '▸'; color: var(--amber); font-size: 0.8rem; }
+
+  /* GALLERY */
+  #gallery { background: #130b04; padding: 5rem 0; }
+  #gallery .section-head { padding: 0 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+  .photo-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 4px; max-width: 1400px; margin: 0 auto; }
+  .photo-grid .p1 { grid-row: span 2; }
+  .photo-grid > div { overflow: hidden; }
+  .photo-grid img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.8) brightness(0.88); transition: filter 0.4s, transform 0.5s; }
+  .photo-grid > div:hover img { filter: saturate(1) brightness(1); transform: scale(1.05); }
+  .photo-label {
+    position: relative;
+  }
+  .photo-label::after {
+    content: attr(data-label);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(44,26,14,0.85));
+    color: var(--amber);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 1.5rem 1rem 0.75rem;
+    pointer-events: none;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--bark); position: relative; }
+  #testimonials::after { content: '"'; position: absolute; top: 3rem; right: 3rem; font-family: 'Playfair Display', serif; font-size: 20rem; color: rgba(61,90,42,0.08); line-height: 1; pointer-events: none; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 3rem auto 0; }
+  .testimonial { background: #1e1108; border-left: 4px solid var(--moss); padding: 2rem; }
+  .testimonial:nth-child(2) { border-color: var(--amber); }
+  .testimonial:nth-child(3) { border-color: var(--sage); }
+  .stars { color: var(--amber); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .testimonial blockquote { font-size: 0.98rem; line-height: 1.7; color: rgba(245,239,224,0.85); font-style: italic; margin-bottom: 1.25rem; }
+  .testimonial-author { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); }
+  .testimonial-author span { display: block; color: rgba(245,239,224,0.45); font-size: 0.75rem; margin-top: 0.15rem; }
+
+  /* CONTACT */
+  #contact { background: var(--moss); text-align: center; position: relative; overflow: hidden; }
+  #contact::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(212,136,43,0.15) 0%, transparent 70%); }
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::after { display: none; }
+  #contact h2 { color: var(--white); }
+  .contact-intro { max-width: 520px; margin: 0 auto 2.5rem; color: rgba(245,239,224,0.8); font-size: 1.05rem; line-height: 1.65; position: relative; }
+  .contact-phone { display: block; font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 900; color: var(--amber); text-decoration: none; letter-spacing: -0.02em; margin-bottom: 0.5rem; position: relative; transition: color 0.2s; }
+  .contact-phone:hover { color: var(--cream); }
+  .contact-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,239,224,0.55); margin-bottom: 3rem; position: relative; }
+  .contact-details { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; position: relative; }
+  .contact-detail strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.3rem; }
+  .contact-detail p { font-size: 0.95rem; color: rgba(245,239,224,0.8); }
+
+  /* FOOTER */
+  footer { background: #0d0703; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(61,90,42,0.3); }
+  footer p { font-size: 0.8rem; color: rgba(245,239,224,0.35); font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    header { padding: 1rem 1.5rem; }
+    nav { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem 5rem; }
+    .climbing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .climbing-img { aspect-ratio: 16/9; }
+    .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+    .photo-grid .p1 { grid-column: span 2; grid-row: span 1; }
+    footer { flex-direction: column; text-align: center; }
+    .ribbon { gap: 1rem; padding: 1rem; }
+    #testimonials::after { font-size: 8rem; }
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="#" class="logo">Carl's<span> Tree Service</span></a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#climbing">Tree Climbing</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="cta-btn">Call Now</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Licensed &amp; Insured Arborists</div>
+    <h1>We Care For<br><em>Every Tree</em><br>You Own</h1>
+    <p class="hero-desc">From towering oaks to delicate ornamentals — Carl's crew brings skill, safety, and decades of expertise to every job.</p>
+    <div class="hero-actions">
+      <a href="tel:1241231234" class="cta-btn" style="font-size:1rem;padding:0.8rem 2rem;">Free Estimate</a>
+      <a href="tel:1241231234" class="hero-phone">📞 (124) 123-1234</a>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <span>Free Estimates</span>
+  <span>Fully Insured</span>
+  <span>24/7 Emergency Service</span>
+  <span>20+ Years Experience</span>
+  <span>Serving the Tri-County Area</span>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <h2>Complete Tree Care,<br>Start to Finish</h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🌳</span>
+      <h3>Tree Trimming &amp; Pruning</h3>
+      <p>Proper pruning improves tree health, structure, and appearance. We follow ISA best practices to shape your trees without harm.</p>
+    </div>
+    <div class="service-card reveal reveal-d1">
+      <span class="service-icon">🪚</span>
+      <h3>Tree Removal</h3>
+      <p>Safe, efficient removal of dead, diseased, or hazardous trees. We protect your property with precision rigging and controlled takedown.</p>
+    </div>
+    <div class="service-card reveal reveal-d2">
+      <span class="service-icon">🧗</span>
+      <h3>Tree Climbing Service</h3>
+      <p>Our certified climbers tackle the most challenging trees — canopy access, aerial pruning, and high-work where equipment can't reach.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌪️</span>
+      <h3>Storm Damage Cleanup</h3>
+      <p>Fast response when storms strike. We clear debris, remove hanging limbs, and make your property safe again — day or night.</p>
+    </div>
+    <div class="service-card reveal reveal-d1">
+      <span class="service-icon">🪵</span>
+      <h3>Stump Grinding</h3>
+      <p>We grind stumps below grade so you can reclaim your yard. Clean, fast, and thorough — multiple stumps in a single visit.</p>
+    </div>
+    <div class="service-card reveal reveal-d2">
+      <span class="service-icon">🌱</span>
+      <h3>Tree Health &amp; Consultation</h3>
+      <p>Our ISA-certified arborists diagnose disease, pest infestations, and nutrient deficiencies to keep your trees thriving long-term.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIMBING FEATURE -->
+<section id="climbing">
+  <div class="climbing-inner">
+    <div class="climbing-img reveal">
+      <!-- Arborist high in tree canopy - Unsplash free photo -->
+      <img
+        src="https://images.unsplash.com/photo-1631300313270-227604e71ea5?w=800&auto=format&fit=crop&q=80"
+        alt="Certified arborist climbing high in tree canopy"
+        loading="lazy"
+      >
+    </div>
+    <div class="climbing-text reveal reveal-d1">
+      <div class="section-label">Our Specialty</div>
+      <h2>Expert Tree<br>Climbing Service</h2>
+      <p>Some jobs need a human touch — literally. Carl's climbing crew uses professional-grade rope systems and harnesses to safely ascend and work at any height in your canopy.</p>
+      <p>Whether it's a 100-foot oak too close to power lines, a beautiful old maple needing crown reduction, or a diseased limb over your roof — our climbers get it done right.</p>
+      <ul class="feature-list">
+        <li>ISA Certified Arborist Climbers</li>
+        <li>Full Aerial Pruning &amp; Crown Work</li>
+        <li>No Heavy Equipment — No Yard Damage</li>
+        <li>Tight Spaces &amp; Difficult Access</li>
+        <li>Modern Rope &amp; Saddle Systems</li>
+        <li>Emergency Canopy Response</li>
+      </ul>
+      <a href="tel:1241231234" class="cta-btn">Schedule a Climbing Job</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-head">
+    <div class="section-label">Our Work</div>
+    <h2>Scenes From the Field</h2>
+  </div>
+  <div class="photo-grid">
+    <!-- All photos: free Unsplash images, work reliably when hosted externally -->
+    <div class="p1 photo-label" data-label="Tree Climbing">
+      <img src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?w=900&auto=format&fit=crop&q=80"
+           alt="Arborist high in tree canopy" loading="lazy">
+    </div>
+    <div class="photo-label" data-label="Pruning">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&auto=format&fit=crop&q=80"
+           alt="Tree pruning and trimming" loading="lazy">
+    </div>
+    <div class="photo-label" data-label="Tree Removal">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&auto=format&fit=crop&q=80"
+           alt="Forest tree work" loading="lazy">
+    </div>
+    <div class="photo-label" data-label="Storm Work">
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&auto=format&fit=crop&q=80"
+           alt="Tree storm damage cleanup" loading="lazy">
+    </div>
+    <div class="photo-label" data-label="Results">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop&q=80"
+           alt="Beautiful healthy trees after service" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Happy Customers</div>
+  <h2>What Our Clients Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Carl's crew showed up on time, took down a massive silver maple leaning over my garage, and left the yard cleaner than they found it. Absolutely professional from start to finish."</blockquote>
+      <div class="testimonial-author">Mike R.<span>Homeowner — Tree Removal</span></div>
+    </div>
+    <div class="testimonial reveal reveal-d1">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I called after a storm knocked a big branch onto my roof. Carl's team was out within two hours. Fast, safe, and professional — not a scratch on my shingles. Will use again."</blockquote>
+      <div class="testimonial-author">Sandra L.<span>Homeowner — Storm Damage</span></div>
+    </div>
+    <div class="testimonial reveal reveal-d2">
+      <div class="stars">★★★★★</div>
+      <blockquote>"We had three big oaks needing serious pruning but our yard is tight — no way to get equipment in. Carl's climbers went up by hand and did beautiful work. No damage to anything below."</blockquote>
+      <div class="testimonial-author">Tom &amp; Beth H.<span>Homeowners — Climbing &amp; Pruning</span></div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Carl himself came out to look at a declining elm. He was honest — saved me from an unnecessary removal and treated it instead. Two seasons later, that tree is completely healthy again."</blockquote>
+      <div class="testimonial-author">Dave M.<span>Property Owner — Consultation</span></div>
+    </div>
+    <div class="testimonial reveal reveal-d1">
+      <div class="stars">★★★★★</div>
+      <blockquote>"Used Carl's for stump grinding — seven stumps from a previous job. Fast, thorough, total cleanup. Pricing was fair and they honored the quote exactly. No surprises whatsoever."</blockquote>
+      <div class="testimonial-author">Jennifer K.<span>Homeowner — Stump Grinding</span></div>
+    </div>
+    <div class="testimonial reveal reveal-d2">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I manage several rental properties and Carl's is my go-to for all tree work. Reliable, insured, and never leave a mess. When I need it done right, I don't shop around — I just call Carl."</blockquote>
+      <div class="testimonial-author">Phil A.<span>Property Manager — Ongoing Service</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2>Ready to Get Started?</h2>
+  <p class="contact-intro">Call us for a free estimate — we typically respond the same day. Emergency services available around the clock.</p>
+  <a href="tel:1241231234" class="contact-phone">(124) 123-1234</a>
+  <p class="contact-sub">Call or text anytime — we answer</p>
+  <div class="contact-details">
+    <div class="contact-detail"><strong>Hours</strong><p>Mon–Sat: 7am – 6pm<br>Emergency: 24/7</p></div>
+    <div class="contact-detail"><strong>Service Area</strong><p>Tri-County Region<br>&amp; Surrounding Towns</p></div>
+    <div class="contact-detail"><strong>Estimates</strong><p>Always Free<br>No Obligation</p></div>
+    <div class="contact-detail"><strong>Licensed &amp; Insured</strong><p>Fully Covered<br>ISA Certified</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Carl's Tree Service. All rights reserved.</p>
+  <p>Licensed · Insured · ISA Certified Arborists</p>
+  <p>(124) 123-1234</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Header shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-header').style.boxShadow =
+      window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,0.6)' : 'none';
+  });
+</script>
+</body>
+</html>
